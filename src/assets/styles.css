@@ -1,0 +1,95 @@
+
+:root {
+  --primary: #8BC34A;
+  --primary-dark: #689F38;
+  --text: #253524;
+  --secondary: #526746;
+  --muted: #788572;
+  --background: #F6F8F2;
+  --light-green: #E8F3D8;
+  --border: #DDE5D5;
+  --white: #FFFFFF;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  background: var(--background);
+  font-family: Arial, sans-serif;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.mobile-page {
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 20px 16px 90px;
+}
+
+.panel {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.green-button {
+  border: none;
+  background: var(--primary);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 11px 14px;
+  font-weight: 600;
+}
+
+.outline-button {
+  border: 1px solid var(--primary-dark);
+  background: transparent;
+  color: var(--primary-dark);
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+
+.field {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--white);
+  padding: 12px;
+  color: var(--text);
+}
+
+.field:focus {
+  outline: 2px solid var(--primary);
+}
+
+.price {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.page-heading {
+  font-size: 23px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.full-width {
+  width: 100%;
+}
