@@ -22,14 +22,14 @@ export const useCatalogStore = defineStore('catalog', () => {
     error.value = ''
 
     try {
-      const items = await getProducts()
-
-      const lists = await Promise.all(
-        items.map(product => getOffers(product.id))
-      )
+      // Два запроса вместо N+1: все товары и все предложения одним каждым
+      const [items, allOffers] = await Promise.all([
+        getProducts(),
+        getOffers()
+      ])
 
       products.value = items
-      offers.value = lists.flat()
+      offers.value = allOffers
     } catch (e) {
       error.value = 'Не удалось загрузить каталог'
       console.error(e)

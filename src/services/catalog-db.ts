@@ -42,13 +42,18 @@ export async function getProduct(
 }
 
 export async function getOffers(
-  productId: string
+  productId?: string
 ): Promise<Offer[]> {
-  const { data, error } = await getSupabase()
+  let query = getSupabase()
     .from('offers')
     .select('*')
-    .eq('product_id', productId)
     .order('price')
+
+  if (productId) {
+    query = query.eq('product_id', productId)
+  }
+
+  const { data, error } = await query
 
   if (error) throw error
 
