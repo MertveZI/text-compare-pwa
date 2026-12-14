@@ -1,132 +1,118 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" font-family="Segoe UI, Arial, sans-serif">
   <defs>
-    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
-      <polygon points="0 0, 10 3.5, 0 7" fill="#495057"/>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#558B2F"/>
     </marker>
-    <linearGradient id="headerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" style="stop-color:#0d6efd;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#0a58ca;stop-opacity:1" />
-    </linearGradient>
-    <linearGradient id="layerGrad1" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#e7f1ff;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#d0e3ff;stop-opacity:1" />
-    </linearGradient>
-    <linearGradient id="layerGrad2" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#fff3cd;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#ffe8a3;stop-opacity:1" />
-    </linearGradient>
-    <linearGradient id="layerGrad3" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#d1ecf1;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#b8e0e8;stop-opacity:1" />
-    </linearGradient>
+    <marker id="arrowhead-gray" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#90A4AE"/>
+    </marker>
   </defs>
 
-  <!-- Background -->
-  <rect width="1000" height="700" fill="#f8f9fa" rx="10"/>
+  <rect x="0" y="0" width="1000" height="700" fill="#FAFDF7"/>
 
-  <!-- Title -->
-  <rect x="0" y="0" width="1000" height="60" fill="url(#headerGrad)" rx="10"/>
-  <text x="500" y="38" text-anchor="middle" fill="white" font-size="22" font-weight="bold">
-    TextCompare PWA — Архитектура приложения
-  </text>
+  <text x="500" y="34" text-anchor="middle" font-size="21" font-weight="bold" fill="#33691E">Архитектура приложения</text>
+  <text x="500" y="56" text-anchor="middle" font-size="11.5" fill="#78909C">SPA/PWA на Vue 3 · состояние на Pinia · данные в Supabase · сравнение через LLM API</text>
 
-  <!-- MVVM Pattern Label -->
-  <text x="50" y="90" fill="#495057" font-size="14" font-weight="bold">MVVM Pattern</text>
+  <!-- Band 1: UI -->
+  <rect x="30" y="80" width="940" height="170" rx="14" fill="#F1F8E9" stroke="#C5E1A5"/>
+  <text x="48" y="100" font-size="12" font-weight="bold" fill="#558B2F" letter-spacing="1.5">ИНТЕРФЕЙС · VUE 3</text>
 
-  <!-- UI Layer -->
-  <rect x="50" y="100" width="900" height="180" fill="url(#layerGrad1)" stroke="#0d6efd" stroke-width="2" rx="8"/>
-  <text x="70" y="125" fill="#0d6efd" font-size="16" font-weight="bold">UI Layer (View)</text>
-  <text x="70" y="142" fill="#6c757d" font-size="11">Vue 3 Components + Bootstrap 5</text>
+  <text x="46" y="116" font-size="9.5" fill="#78909C">Страницы</text>
+  <g font-size="10.5" fill="#33691E" text-anchor="middle">
+    <rect x="46" y="122" width="122" height="38" rx="8" fill="#FFFFFF" stroke="#8BC34A"/><text x="107" y="145">Каталог</text>
+    <rect x="177" y="122" width="122" height="38" rx="8" fill="#FFFFFF" stroke="#8BC34A"/><text x="238" y="145">Деталь</text>
+    <rect x="308" y="122" width="122" height="38" rx="8" fill="#FFFFFF" stroke="#8BC34A"/><text x="369" y="145">Сравнение цен</text>
+    <rect x="439" y="122" width="122" height="38" rx="8" fill="#FFFFFF" stroke="#8BC34A"/><text x="500" y="145">Сравнение текста</text>
+    <rect x="570" y="122" width="122" height="38" rx="8" fill="#FFFFFF" stroke="#8BC34A"/><text x="631" y="145">Добавление</text>
+    <rect x="701" y="122" width="122" height="38" rx="8" fill="#FFFFFF" stroke="#8BC34A"/><text x="762" y="145">Поставщикам</text>
+    <rect x="832" y="122" width="122" height="38" rx="8" fill="#FFFFFF" stroke="#8BC34A"/><text x="893" y="145">Настройки</text>
+  </g>
 
-  <!-- App.vue -->
-  <rect x="70" y="155" width="120" height="50" fill="white" stroke="#0d6efd" stroke-width="1.5" rx="5"/>
-  <text x="130" y="177" text-anchor="middle" fill="#212529" font-size="12" font-weight="bold">App.vue</text>
-  <text x="130" y="192" text-anchor="middle" fill="#6c757d" font-size="10">RouterView</text>
+  <text x="46" y="180" font-size="9.5" fill="#78909C">Компоненты</text>
+  <g font-size="10" fill="#33691E" text-anchor="middle">
+    <rect x="46" y="186" width="143" height="38" rx="8" fill="#FFFFFF" stroke="#8BC34A"/><text x="117" y="209">BottomNavigation</text>
+    <rect x="199" y="186" width="143" height="38" rx="8" fill="#FFFFFF" stroke="#8BC34A"/><text x="270" y="209">ProductCard</text>
+    <rect x="352" y="186" width="143" height="38" rx="8" fill="#FFFFFF" stroke="#8BC34A"/><text x="423" y="209">TextEditor</text>
+    <rect x="505" y="186" width="143" height="38" rx="8" fill="#FFFFFF" stroke="#8BC34A"/><text x="576" y="209">ComparisonResult</text>
+    <rect x="658" y="186" width="143" height="38" rx="8" fill="#FFFFFF" stroke="#8BC34A"/><text x="729" y="209">SimilarityScore</text>
+    <rect x="811" y="186" width="143" height="38" rx="8" fill="#FFFFFF" stroke="#8BC34A"/><text x="882" y="209">SubmissionResultModal</text>
+  </g>
 
-  <!-- ComparePage -->
-  <rect x="210" y="155" width="140" height="50" fill="white" stroke="#0d6efd" stroke-width="1.5" rx="5"/>
-  <text x="280" y="177" text-anchor="middle" fill="#212529" font-size="12" font-weight="bold">ComparePage.vue</text>
-  <text x="280" y="192" text-anchor="middle" fill="#6c757d" font-size="10">Coordinator</text>
+  <!-- Band 1 -> 2 -->
+  <line x1="200" y1="252" x2="200" y2="266" stroke="#558B2F" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+  <line x1="500" y1="252" x2="500" y2="266" stroke="#558B2F" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+  <line x1="800" y1="252" x2="800" y2="266" stroke="#558B2F" stroke-width="1.5" marker-end="url(#arrowhead)"/>
 
-  <!-- TextEditor -->
-  <rect x="370" y="155" width="120" height="50" fill="white" stroke="#0d6efd" stroke-width="1.5" rx="5"/>
-  <text x="430" y="177" text-anchor="middle" fill="#212529" font-size="12" font-weight="bold">TextEditor.vue</text>
-  <text x="430" y="192" text-anchor="middle" fill="#6c757d" font-size="10">Input</text>
+  <!-- Band 2: stores -->
+  <rect x="30" y="270" width="940" height="100" rx="14" fill="#F1F8E9" stroke="#C5E1A5"/>
+  <text x="48" y="290" font-size="12" font-weight="bold" fill="#558B2F" letter-spacing="1.5">СОСТОЯНИЕ · PINIA</text>
+  <g text-anchor="middle">
+    <rect x="40" y="300" width="172" height="44" rx="8" fill="#DCEDC8" stroke="#7CB342"/>
+    <text x="126" y="318" font-size="11" font-weight="bold" fill="#33691E">стор каталога</text>
+    <text x="126" y="334" font-size="9" fill="#558B2F">товары · предложения · фильтры</text>
+    <rect x="227" y="300" width="172" height="44" rx="8" fill="#DCEDC8" stroke="#7CB342"/>
+    <text x="313" y="318" font-size="11" font-weight="bold" fill="#33691E">стор сравнения</text>
+    <text x="313" y="334" font-size="9" fill="#558B2F">тексты · результат LLM</text>
+    <rect x="414" y="300" width="172" height="44" rx="8" fill="#DCEDC8" stroke="#7CB342"/>
+    <text x="500" y="318" font-size="11" font-weight="bold" fill="#33691E">стор сравнения цен</text>
+    <text x="500" y="334" font-size="9" fill="#558B2F">выбор деталей · сводка</text>
+    <rect x="601" y="300" width="172" height="44" rx="8" fill="#DCEDC8" stroke="#7CB342"/>
+    <text x="687" y="318" font-size="11" font-weight="bold" fill="#33691E">стор настроек</text>
+    <text x="687" y="334" font-size="9" fill="#558B2F">URL и ключ LLM</text>
+    <rect x="788" y="300" width="172" height="44" rx="8" fill="#DCEDC8" stroke="#7CB342"/>
+    <text x="874" y="318" font-size="11" font-weight="bold" fill="#33691E">useComparison</text>
+    <text x="874" y="334" font-size="9" fill="#558B2F">composable отправки</text>
+  </g>
 
-  <!-- ComparisonResult -->
-  <rect x="510" y="155" width="150" height="50" fill="white" stroke="#0d6efd" stroke-width="1.5" rx="5"/>
-  <text x="585" y="177" text-anchor="middle" fill="#212529" font-size="12" font-weight="bold">ComparisonResult.vue</text>
-  <text x="585" y="192" text-anchor="middle" fill="#6c757d" font-size="10">Summary Display</text>
+  <!-- Band 2 -> 3 -->
+  <line x1="126" y1="346" x2="145" y2="416" stroke="#558B2F" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+  <line x1="313" y1="346" x2="820" y2="416" stroke="#558B2F" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+  <line x1="500" y1="346" x2="835" y2="416" stroke="#558B2F" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+  <line x1="687" y1="346" x2="722" y2="562" stroke="#558B2F" stroke-width="1.5" marker-end="url(#arrowhead)"/>
 
-  <!-- SimilarityScore -->
-  <rect x="680" y="155" width="150" height="50" fill="white" stroke="#0d6efd" stroke-width="1.5" rx="5"/>
-  <text x="755" y="177" text-anchor="middle" fill="#212529" font-size="12" font-weight="bold">SimilarityScore.vue</text>
-  <text x="755" y="192" text-anchor="middle" fill="#6c757d" font-size="10">Progress Bar</text>
+  <!-- Band 3: services -->
+  <rect x="30" y="390" width="940" height="100" rx="14" fill="#F1F8E9" stroke="#C5E1A5"/>
+  <text x="48" y="410" font-size="12" font-weight="bold" fill="#558B2F" letter-spacing="1.5">СЕРВИСЫ</text>
+  <g text-anchor="middle">
+    <rect x="40" y="420" width="215" height="50" rx="8" fill="#FFFFFF" stroke="#558B2F" stroke-width="1.5"/>
+    <text x="147" y="440" font-size="11.5" font-weight="bold" fill="#33691E">catalog-db</text>
+    <text x="147" y="457" font-size="9" fill="#78909C">products · offers · rpc</text>
+    <rect x="275" y="420" width="215" height="50" rx="8" fill="#FFFFFF" stroke="#558B2F" stroke-width="1.5"/>
+    <text x="382" y="440" font-size="11.5" font-weight="bold" fill="#33691E">submit-product</text>
+    <text x="382" y="457" font-size="9" fill="#78909C">поиск детали · сохранение</text>
+    <rect x="510" y="420" width="180" height="50" rx="8" fill="#FFFFFF" stroke="#558B2F" stroke-width="1.5"/>
+    <text x="600" y="440" font-size="11.5" font-weight="bold" fill="#33691E">supabase</text>
+    <text x="600" y="457" font-size="9" fill="#78909C">ленивый createClient</text>
+    <rect x="720" y="420" width="240" height="50" rx="8" fill="#FFFFFF" stroke="#558B2F" stroke-width="1.5"/>
+    <text x="840" y="440" font-size="11.5" font-weight="bold" fill="#33691E">llm-api</text>
+    <text x="840" y="457" font-size="9" fill="#78909C">chat/completions · разбор JSON</text>
+  </g>
+  <line x1="273" y1="445" x2="259" y2="445" stroke="#558B2F" stroke-width="1.5" marker-end="url(#arrowhead)"/>
 
-  <!-- Arrows within UI layer -->
-  <line x1="190" y1="180" x2="210" y2="180" stroke="#495057" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-  <line x1="350" y1="180" x2="370" y2="180" stroke="#495057" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-  <line x1="350" y1="195" x2="510" y2="195" stroke="#495057" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-  <line x1="660" y1="195" x2="680" y2="195" stroke="#495057" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+  <!-- Band 3 -> 4 -->
+  <line x1="147" y1="472" x2="176" y2="562" stroke="#558B2F" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+  <line x1="838" y1="472" x2="505" y2="562" stroke="#558B2F" stroke-width="1.5" marker-end="url(#arrowhead)"/>
 
-  <!-- ViewModel Layer -->
-  <rect x="50" y="300" width="900" height="120" fill="url(#layerGrad2)" stroke="#ffc107" stroke-width="2" rx="8"/>
-  <text x="70" y="325" fill="#856404" font-size="16" font-weight="bold">ViewModel Layer</text>
-  <text x="70" y="342" fill="#6c757d" font-size="11">Composables — Business Logic</text>
+  <!-- Band 4: external -->
+  <rect x="30" y="530" width="940" height="130" rx="14" fill="#F1F8E9" stroke="#C5E1A5"/>
+  <text x="48" y="550" font-size="12" font-weight="bold" fill="#558B2F" letter-spacing="1.5">ВНЕШНИЕ СЕРВИСЫ И ХРАНЕНИЕ</text>
+  <g text-anchor="middle">
+    <rect x="40" y="566" width="280" height="70" rx="8" fill="#558B2F"/>
+    <text x="180" y="590" font-size="13.5" font-weight="bold" fill="#FFFFFF">Supabase</text>
+    <text x="180" y="608" font-size="9.5" fill="#DCEDC8">PostgreSQL · RLS</text>
+    <text x="180" y="624" font-size="9" fill="#C5E1A5">rpc create_product_with_offer</text>
+    <rect x="350" y="566" width="280" height="70" rx="8" fill="#558B2F"/>
+    <text x="490" y="590" font-size="13.5" font-weight="bold" fill="#FFFFFF">LLM API</text>
+    <text x="490" y="608" font-size="9.5" fill="#DCEDC8">OpenAI-совместимый</text>
+    <text x="490" y="624" font-size="9" fill="#C5E1A5">POST /chat/completions</text>
+    <rect x="660" y="566" width="130" height="70" rx="8" fill="#ECEFF1" stroke="#90A4AE"/>
+    <text x="725" y="596" font-size="11" font-weight="bold" fill="#37474F">localStorage</text>
+    <text x="725" y="614" font-size="9" fill="#78909C">настройки LLM</text>
+    <rect x="820" y="566" width="130" height="70" rx="8" fill="#ECEFF1" stroke="#90A4AE"/>
+    <text x="885" y="596" font-size="11" font-weight="bold" fill="#37474F">.env</text>
+    <text x="885" y="614" font-size="9" fill="#78909C">VITE_* параметры</text>
+  </g>
+  <line x1="883" y1="562" x2="862" y2="476" stroke="#90A4AE" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrowhead-gray)"/>
 
-  <!-- useComparison -->
-  <rect x="350" y="355" width="200" height="50" fill="white" stroke="#ffc107" stroke-width="1.5" rx="5"/>
-  <text x="450" y="377" text-anchor="middle" fill="#212529" font-size="12" font-weight="bold">useComparison.ts</text>
-  <text x="450" y="392" text-anchor="middle" fill="#6c757d" font-size="10">State + API calls</text>
-
-  <!-- Arrows from UI to ViewModel -->
-  <line x1="280" y1="280" x2="450" y2="355" stroke="#495057" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-  <text x="340" y="320" fill="#6c757d" font-size="10">compare()</text>
-
-  <!-- Model Layer -->
-  <rect x="50" y="440" width="900" height="120" fill="url(#layerGrad3)" stroke="#17a2b8" stroke-width="2" rx="8"/>
-  <text x="70" y="465" fill="#0c5460" font-size="16" font-weight="bold">Model Layer</text>
-  <text x="70" y="482" fill="#6c757d" font-size="11">State Management + Data Access</text>
-
-  <!-- Pinia Store -->
-  <rect x="150" y="495" width="180" height="50" fill="white" stroke="#17a2b8" stroke-width="1.5" rx="5"/>
-  <text x="240" y="517" text-anchor="middle" fill="#212529" font-size="12" font-weight="bold">comparison.ts</text>
-  <text x="240" y="532" text-anchor="middle" fill="#6c757d" font-size="10">Pinia Store</text>
-
-  <!-- LLM API Client -->
-  <rect x="400" y="495" width="180" height="50" fill="white" stroke="#17a2b8" stroke-width="1.5" rx="5"/>
-  <text x="490" y="517" text-anchor="middle" fill="#212529" font-size="12" font-weight="bold">llm-api.ts</text>
-  <text x="490" y="532" text-anchor="middle" fill="#6c757d" font-size="10">API Client</text>
-
-  <!-- Types -->
-  <rect x="650" y="495" width="120" height="50" fill="white" stroke="#17a2b8" stroke-width="1.5" rx="5"/>
-  <text x="710" y="517" text-anchor="middle" fill="#212529" font-size="12" font-weight="bold">types/index.ts</text>
-  <text x="710" y="532" text-anchor="middle" fill="#6c757d" font-size="10">Interfaces</text>
-
-  <!-- Arrows from ViewModel to Model -->
-  <line x1="420" y1="405" x2="490" y2="495" stroke="#495057" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-  <text x="430" y="455" fill="#6c757d" font-size="10">compare(texts)</text>
-  <line x1="480" y1="405" x2="240" y2="495" stroke="#495057" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-  <text x="350" y="455" fill="#6c757d" font-size="10">setResult()</text>
-
-  <!-- External Services -->
-  <rect x="50" y="580" width="900" height="90" fill="#f1f3f5" stroke="#6c757d" stroke-width="2" stroke-dasharray="5,5" rx="8"/>
-  <text x="70" y="605" fill="#495057" font-size="16" font-weight="bold">External Services</text>
-
-  <!-- LLM API -->
-  <rect x="350" y="615" width="200" height="45" fill="white" stroke="#dc3545" stroke-width="1.5" rx="5"/>
-  <text x="450" y="635" text-anchor="middle" fill="#212529" font-size="12" font-weight="bold">LLM API</text>
-  <text x="450" y="650" text-anchor="middle" fill="#6c757d" font-size="10">lm-studio :1234</text>
-
-  <!-- Arrow from API client to LLM -->
-  <line x1="490" y1="545" x2="450" y2="615" stroke="#dc3545" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-  <text x="495" y="585" fill="#dc3545" font-size="10">HTTP POST</text>
-
-  <!-- Data Flow Labels -->
-  <text x="850" y="250" fill="#28a745" font-size="11" font-weight="bold">Data Flow:</text>
-  <text x="850" y="268" fill="#495057" font-size="10">Props ↓ Events ↑</text>
-  <text x="850" y="285" fill="#495057" font-size="10">Reactivity</text>
-
-  <!-- Tech Stack -->
-  <text x="50" y="690" fill="#6c757d" font-size="10">Stack: Vue 3 • TypeScript • Vite • Bootstrap 5 • Pinia • Vue Router • vite-plugin-pwa</text>
+  <text x="500" y="684" text-anchor="middle" font-size="11" fill="#78909C">Поток данных: страницы → Pinia-сторы → сервисы → Supabase / LLM API. Настройки LLM из localStorage имеют приоритет над .env.</text>
 </svg>
