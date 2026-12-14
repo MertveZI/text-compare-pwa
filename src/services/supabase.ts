@@ -1,14 +1,20 @@
+import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 
-import { createClient } from '@supabase/supabase-js'
+let client: SupabaseClient | null = null
 
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL
-const supabaseKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY
+// Ленивая инициализация: без env-переменных приложение не падает при старте,
+// ошибка возникает только при первом обращении к каталогу
+export function getSupabase(): SupabaseClient {
+  if (!client) {
+    const url = import.meta.env.VITE_SUPABASE_URL
+    const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY
 
-if (!supabaseUrl || !supabaseKey) {
-  throw new Error('Не заданы параметры подключения Supabase')
+    if (!url || !key) {
+      throw new Error('Не заданы параметры подключения Supabase')
+    }
+
+    client = createClient(url, key)
+  }
+
+  return client
 }
-
-export const supabase = createClient(
-  supabaseUrl,
-  supabaseKey
-)

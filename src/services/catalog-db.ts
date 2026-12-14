@@ -1,10 +1,10 @@
 
-import { supabase } from './supabase'
+import { getSupabase } from './supabase'
 import type { Product, Offer } from '../types/product'
 import type { CatalogRepository } from '../types/catalog'
 
 export async function getProducts(): Promise<Product[]> {
-  const { data, error } = await supabase
+  const { data, error } = await getSupabase()
     .from('products')
     .select('*')
     .order('created_at')
@@ -23,7 +23,7 @@ export async function getProducts(): Promise<Product[]> {
 export async function getProduct(
   id: string
 ): Promise<Product | null> {
-  const { data, error } = await supabase
+  const { data, error } = await getSupabase()
     .from('products')
     .select('*')
     .eq('id', id)
@@ -44,7 +44,7 @@ export async function getProduct(
 export async function getOffers(
   productId: string
 ): Promise<Offer[]> {
-  const { data, error } = await supabase
+  const { data, error } = await getSupabase()
     .from('offers')
     .select('*')
     .eq('product_id', productId)
@@ -68,7 +68,7 @@ export async function getOffers(
 export async function addOffer(
   offer: Offer
 ): Promise<void> {
-  const { error } = await supabase
+  const { error } = await getSupabase()
     .from('offers')
     .insert({
       id: offer.id,
@@ -93,7 +93,7 @@ export async function createProductWithOffer(
     throw new Error('ID детали и предложения не совпадают')
   }
 
-  const { error } = await supabase.rpc(
+  const { error } = await getSupabase().rpc(
     'create_product_with_offer',
     {
       p_product: product,
