@@ -3,7 +3,7 @@
 import { reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import SubmissionResultModal from '../components/SubmissionResultModal.vue'
-import { previewSubmission } from '../services/submission-preview'
+import { submitProduct } from '../services/submit-product'
 
 import type {
   ProductInput,
@@ -12,11 +12,8 @@ import type {
 } from '../types/product'
 
 import type { SubmissionResult } from '../types/submission'
-import type { PreviewScenario } from '../services/submission-preview'
 
 const router = useRouter()
-
-const previewMode = true
 
 function initialForm() {
   return {
@@ -36,8 +33,6 @@ const form = reactive(initialForm())
 const loading = ref(false)
 const error = ref('')
 const result = ref<SubmissionResult | null>(null)
-
-const scenario = ref<PreviewScenario>('offer_added')
 
 async function submit() {
   if (loading.value) return
@@ -72,10 +67,7 @@ async function submit() {
   loading.value = true
 
   try {
-    result.value = await previewSubmission(
-      input,
-      scenario.value
-    )
+    result.value = await submitProduct(input)
   } catch (e) {
     console.error(e)
     error.value = 'Не удалось обработать данные'
@@ -98,11 +90,6 @@ function viewProduct(id: string) {
 async function clarify(text: string) {
   form.description += '\n' + text
   result.value = null
-
-  // Следующий результат демонстрационного сценария
-  if (previewMode) {
-    scenario.value = 'offer_added'
-  }
 
   await submit()
 }
@@ -230,35 +217,6 @@ async function clarify(text: string) {
         </label>
       </section>
 
-      <section
-        v-if="previewMode"
-        class="panel form-section preview-section"
-      >
-        <h2>Режим предпросмотра</h2>
-
-        <p class="muted">
-          LLM пока не подключена. Можно проверить
-          три варианта ответа без записи в базу данных.
-        </p>
-
-        <label>
-          Результат обработки
-          <select v-model="scenario" class="field">
-            <option value="offer_added">
-              Существующая деталь
-            </option>
-
-            <option value="product_created">
-              Новая деталь
-            </option>
-
-            <option value="clarification_required">
-              Требуется уточнение
-            </option>
-          </select>
-        </label>
-      </section>
-
       <p v-if="error" class="text-danger">
         {{ error }}
       </p>
@@ -283,7 +241,6 @@ async function clarify(text: string) {
     <SubmissionResultModal
       v-if="result"
       :result="result"
-      :preview="previewMode"
       :name="form.name"
       :price="Number(form.price)"
       @close="result = null"
@@ -395,9 +352,5 @@ textarea {
   text-align: center;
   margin-top: 12px;
   font-size: 12px;
-}
-
-.preview-section {
-  border-style: dashed;
 }
 </style>

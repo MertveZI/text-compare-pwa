@@ -5,7 +5,6 @@ import type { SubmissionResult } from '../types/submission'
 
 const props = defineProps<{
   result: SubmissionResult
-  preview: boolean
   name: string
   price: number
 }>()
@@ -72,10 +71,6 @@ function viewProduct() {
           }}
         </div>
 
-        <p v-if="preview" class="preview-label">
-          Предпросмотр результата — данные не сохранены
-        </p>
-
         <h2>{{ title }}</h2>
 
         <p class="result-description">
@@ -122,15 +117,10 @@ function viewProduct() {
           </div>
 
           <button
-            v-if="!preview || result.status === 'offer_added'"
             class="green-button full-width"
             @click="viewProduct"
           >
-            {{
-              preview
-                ? 'Открыть пример карточки'
-                : 'Перейти к товару'
-            }}
+            Перейти к товару
           </button>
 
           <button
@@ -222,11 +212,6 @@ h2 {
 
 .full-width {
   margin-top: 12px;
-}
-
-.preview-label {
-  font-size: 11px;
-  color: var(--muted);
 }
 
 button:disabled {
