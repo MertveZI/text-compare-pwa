@@ -1,7 +1,23 @@
 import type { ComparisonResult } from '@/types'
+import { useSettingsStore } from '@/stores/settings'
 
-const API_URL = import.meta.env.VITE_LLM_API_URL || '/v1'
 const MODEL = import.meta.env.VITE_LLM_MODEL || 'qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp'
+
+// Настройки из интерфейса имеют приоритет над значениями из .env
+function getLlmConfig() {
+  const settings = useSettingsStore()
+
+  return {
+    apiUrl:
+      settings.llmApiUrl.trim() ||
+      import.meta.env.VITE_LLM_API_URL ||
+      '/v1',
+    apiKey:
+      settings.llmApiKey.trim() ||
+      import.meta.env.VITE_LLM_API_KEY ||
+      ''
+  }
+}
 
 function buildPrompt(text1: string, text2: string): string {
   return `Сравни два текста и верни результат в JSON формате: {"summary": "...", "similarity": 0-100, "differences": ["...", "..."]}.
@@ -38,10 +54,13 @@ function parseResponse(content: string): ComparisonResult {
 }
 
 export async function compare(text1: string, text2: string): Promise<ComparisonResult> {
-  const response = await fetch(`${API_URL}/chat/completions`, {
+  const { apiUrl, apiKey } = getLlmConfig()
+
+  const response = await fetch(`${apiUrl}/chat/completions`, {
     method: 'POST',
     headers: {
-      'Content-Type': 'application/json'
+      'Content-Type': 'application/json',
+      ...(apiKey ? { Authorization: `Bearer ${apiKey}` } : {})
     },
     body: JSON.stringify({
       model: MODEL,

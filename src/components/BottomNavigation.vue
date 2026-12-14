@@ -55,6 +55,19 @@ const comparison = useProductComparisonStore()
       </svg>
       Поставщикам
     </RouterLink>
+
+    <RouterLink
+      to="/settings"
+      :class="{
+        active: route.path.startsWith('/settings')
+      }"
+    >
+      <svg viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.2 2.2M16.9 16.9l2.2 2.2M19.1 4.9L16.9 7.1M7.1 16.9l-2.2 2.2"/>
+      </svg>
+      Настройки
+    </RouterLink>
   </nav>
 </template>
 

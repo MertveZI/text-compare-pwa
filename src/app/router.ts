@@ -7,6 +7,7 @@ import ProductComparePage from '../pages/ProductComparePage.vue'
 import SuppliersPage from '../pages/SuppliersPage.vue'
 import ComparePage from '../pages/ComparePage.vue'
 import AddProductPage from '../pages/AddProductPage.vue'
+import SettingsPage from '../pages/SettingsPage.vue'
 
 const router = createRouter({
   history: createWebHashHistory(),
@@ -41,6 +42,11 @@ const router = createRouter({
       path: '/text-compare',
       name: 'text-compare',
       component: ComparePage
+    },
+    {
+      path: '/settings',
+      name: 'settings',
+      component: SettingsPage
     },
     {
       path: '/:pathMatch(.*)*',
