@@ -13,7 +13,8 @@ export default defineConfig({
       manifest: {
         name: 'TextCompare',
         short_name: 'Compare',
-        theme_color: '#0d6efd',
+        theme_color: '#0b0b0a',
+      background_color: '#f1f1ec',
         icons: [
           { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' }

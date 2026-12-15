@@ -1,118 +1,137 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" font-family="Segoe UI, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" font-family="Arial, Helvetica, sans-serif">
   <defs>
-    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
-      <polygon points="0 0, 10 3.5, 0 7" fill="#558B2F"/>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#0b0b0a"/>
     </marker>
-    <marker id="arrowhead-gray" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
-      <polygon points="0 0, 10 3.5, 0 7" fill="#90A4AE"/>
+    <marker id="arrow-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6f6f68"/>
     </marker>
+    <pattern id="hazard" width="12" height="12" patternTransform="rotate(-45)" patternUnits="userSpaceOnUse">
+      <rect width="6" height="12" fill="#0b0b0a"/>
+    </pattern>
   </defs>
 
-  <rect x="0" y="0" width="1000" height="700" fill="#FAFDF7"/>
+  <rect width="1000" height="700" fill="#fafaf7"/>
 
-  <text x="500" y="34" text-anchor="middle" font-size="21" font-weight="bold" fill="#33691E">Архитектура приложения</text>
-  <text x="500" y="56" text-anchor="middle" font-size="11.5" fill="#78909C">SPA/PWA на Vue 3 · состояние на Pinia · данные в Supabase · сравнение через LLM API</text>
+  <text x="500" y="34" text-anchor="middle" font-size="20" font-weight="800" letter-spacing="6" fill="#0b0b0a">АРХИТЕКТУРА ПРИЛОЖЕНИЯ</text>
+  <text x="500" y="56" text-anchor="middle" font-size="10.5" letter-spacing="1" fill="#6f6f68">PartCatalog PWA — Vue 3 · Pinia · TypeScript · Supabase · LLM</text>
+  <rect x="440" y="64" width="120" height="6" fill="url(#hazard)"/>
 
   <!-- Band 1: UI -->
-  <rect x="30" y="80" width="940" height="170" rx="14" fill="#F1F8E9" stroke="#C5E1A5"/>
-  <text x="48" y="100" font-size="12" font-weight="bold" fill="#558B2F" letter-spacing="1.5">ИНТЕРФЕЙС · VUE 3</text>
+  <rect x="30" y="80" width="940" height="170" fill="none" stroke="#0b0b0a" stroke-width="1.5"/>
+  <text x="48" y="100" font-size="11" font-weight="700" letter-spacing="2" fill="#0b0b0a">01 · ИНТЕРФЕЙС — VUE 3</text>
 
-  <text x="46" y="116" font-size="9.5" fill="#78909C">Страницы</text>
-  <g font-size="10.5" fill="#33691E" text-anchor="middle">
-    <rect x="46" y="122" width="122" height="38" rx="8" fill="#FFFFFF" stroke="#8BC34A"/><text x="107" y="145">Каталог</text>
-    <rect x="177" y="122" width="122" height="38" rx="8" fill="#FFFFFF" stroke="#8BC34A"/><text x="238" y="145">Деталь</text>
-    <rect x="308" y="122" width="122" height="38" rx="8" fill="#FFFFFF" stroke="#8BC34A"/><text x="369" y="145">Сравнение цен</text>
-    <rect x="439" y="122" width="122" height="38" rx="8" fill="#FFFFFF" stroke="#8BC34A"/><text x="500" y="145">Сравнение текста</text>
-    <rect x="570" y="122" width="122" height="38" rx="8" fill="#FFFFFF" stroke="#8BC34A"/><text x="631" y="145">Добавление</text>
-    <rect x="701" y="122" width="122" height="38" rx="8" fill="#FFFFFF" stroke="#8BC34A"/><text x="762" y="145">Поставщикам</text>
-    <rect x="832" y="122" width="122" height="38" rx="8" fill="#FFFFFF" stroke="#8BC34A"/><text x="893" y="145">Настройки</text>
+  <text x="46" y="116" font-size="9" letter-spacing="1.5" fill="#6f6f68">СТРАНИЦЫ</text>
+  <g text-anchor="middle">
+    <rect x="46" y="122" width="122" height="38" fill="#ffffff" stroke="#0b0b0a" stroke-width="1.5"/>
+    <text x="107" y="145" font-size="10" font-weight="600" fill="#0b0b0a">КАТАЛОГ</text>
+    <rect x="177" y="122" width="122" height="38" fill="#ffffff" stroke="#0b0b0a" stroke-width="1.5"/>
+    <text x="238" y="145" font-size="10" font-weight="600" fill="#0b0b0a">ТОВАР</text>
+    <rect x="308" y="122" width="122" height="38" fill="#ffffff" stroke="#0b0b0a" stroke-width="1.5"/>
+    <text x="369" y="145" font-size="10" font-weight="600" fill="#0b0b0a">СРАВНЕНИЕ</text>
+    <rect x="439" y="122" width="122" height="38" fill="#ffffff" stroke="#0b0b0a" stroke-width="1.5"/>
+    <text x="500" y="145" font-size="10" font-weight="600" fill="#0b0b0a">СРАВНЕНИЕ ЦЕН</text>
+    <rect x="570" y="122" width="122" height="38" fill="#ffffff" stroke="#0b0b0a" stroke-width="1.5"/>
+    <text x="631" y="145" font-size="10" font-weight="600" fill="#0b0b0a">ПОСТАВЩИКИ</text>
+    <rect x="701" y="122" width="122" height="38" fill="#ffffff" stroke="#0b0b0a" stroke-width="1.5"/>
+    <text x="762" y="145" font-size="10" font-weight="600" fill="#0b0b0a">ДОБАВИТЬ ТОВАР</text>
+    <rect x="832" y="122" width="122" height="38" fill="#ffffff" stroke="#0b0b0a" stroke-width="1.5"/>
+    <text x="893" y="145" font-size="10" font-weight="600" fill="#0b0b0a">НАСТРОЙКИ</text>
   </g>
 
-  <text x="46" y="180" font-size="9.5" fill="#78909C">Компоненты</text>
-  <g font-size="10" fill="#33691E" text-anchor="middle">
-    <rect x="46" y="186" width="143" height="38" rx="8" fill="#FFFFFF" stroke="#8BC34A"/><text x="117" y="209">BottomNavigation</text>
-    <rect x="199" y="186" width="143" height="38" rx="8" fill="#FFFFFF" stroke="#8BC34A"/><text x="270" y="209">ProductCard</text>
-    <rect x="352" y="186" width="143" height="38" rx="8" fill="#FFFFFF" stroke="#8BC34A"/><text x="423" y="209">TextEditor</text>
-    <rect x="505" y="186" width="143" height="38" rx="8" fill="#FFFFFF" stroke="#8BC34A"/><text x="576" y="209">ComparisonResult</text>
-    <rect x="658" y="186" width="143" height="38" rx="8" fill="#FFFFFF" stroke="#8BC34A"/><text x="729" y="209">SimilarityScore</text>
-    <rect x="811" y="186" width="143" height="38" rx="8" fill="#FFFFFF" stroke="#8BC34A"/><text x="882" y="209">SubmissionResultModal</text>
+  <text x="46" y="180" font-size="9" letter-spacing="1.5" fill="#6f6f68">КОМПОНЕНТЫ</text>
+  <g text-anchor="middle">
+    <rect x="46" y="186" width="143" height="38" fill="#ffffff" stroke="#0b0b0a" stroke-width="1.5"/>
+    <text x="117" y="209" font-size="10" fill="#0b0b0a">BottomNavigation</text>
+    <rect x="199" y="186" width="143" height="38" fill="#ffffff" stroke="#0b0b0a" stroke-width="1.5"/>
+    <text x="270" y="209" font-size="10" fill="#0b0b0a">ProductCard</text>
+    <rect x="352" y="186" width="143" height="38" fill="#ffffff" stroke="#0b0b0a" stroke-width="1.5"/>
+    <text x="423" y="209" font-size="10" fill="#0b0b0a">TextEditor</text>
+    <rect x="505" y="186" width="143" height="38" fill="#ffffff" stroke="#0b0b0a" stroke-width="1.5"/>
+    <text x="576" y="209" font-size="10" fill="#0b0b0a">SimilarityScore</text>
+    <rect x="658" y="186" width="143" height="38" fill="#ffffff" stroke="#0b0b0a" stroke-width="1.5"/>
+    <text x="729" y="209" font-size="10" fill="#0b0b0a">ComparisonResult</text>
+    <rect x="811" y="186" width="143" height="38" fill="#ffffff" stroke="#0b0b0a" stroke-width="1.5"/>
+    <text x="882" y="209" font-size="10" fill="#0b0b0a">SubmissionResultModal</text>
   </g>
 
   <!-- Band 1 -> 2 -->
-  <line x1="200" y1="252" x2="200" y2="266" stroke="#558B2F" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-  <line x1="500" y1="252" x2="500" y2="266" stroke="#558B2F" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-  <line x1="800" y1="252" x2="800" y2="266" stroke="#558B2F" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+  <line x1="200" y1="252" x2="200" y2="266" stroke="#0b0b0a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="500" y1="252" x2="500" y2="266" stroke="#0b0b0a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="800" y1="252" x2="800" y2="266" stroke="#0b0b0a" stroke-width="1.5" marker-end="url(#arrow)"/>
 
-  <!-- Band 2: stores -->
-  <rect x="30" y="270" width="940" height="100" rx="14" fill="#F1F8E9" stroke="#C5E1A5"/>
-  <text x="48" y="290" font-size="12" font-weight="bold" fill="#558B2F" letter-spacing="1.5">СОСТОЯНИЕ · PINIA</text>
+  <!-- Band 2: state -->
+  <rect x="30" y="270" width="940" height="100" fill="none" stroke="#0b0b0a" stroke-width="1.5"/>
+  <text x="48" y="290" font-size="11" font-weight="700" letter-spacing="2" fill="#0b0b0a">02 · СОСТОЯНИЕ — PINIA</text>
   <g text-anchor="middle">
-    <rect x="40" y="300" width="172" height="44" rx="8" fill="#DCEDC8" stroke="#7CB342"/>
-    <text x="126" y="318" font-size="11" font-weight="bold" fill="#33691E">стор каталога</text>
-    <text x="126" y="334" font-size="9" fill="#558B2F">товары · предложения · фильтры</text>
-    <rect x="227" y="300" width="172" height="44" rx="8" fill="#DCEDC8" stroke="#7CB342"/>
-    <text x="313" y="318" font-size="11" font-weight="bold" fill="#33691E">стор сравнения</text>
-    <text x="313" y="334" font-size="9" fill="#558B2F">тексты · результат LLM</text>
-    <rect x="414" y="300" width="172" height="44" rx="8" fill="#DCEDC8" stroke="#7CB342"/>
-    <text x="500" y="318" font-size="11" font-weight="bold" fill="#33691E">стор сравнения цен</text>
-    <text x="500" y="334" font-size="9" fill="#558B2F">выбор деталей · сводка</text>
-    <rect x="601" y="300" width="172" height="44" rx="8" fill="#DCEDC8" stroke="#7CB342"/>
-    <text x="687" y="318" font-size="11" font-weight="bold" fill="#33691E">стор настроек</text>
-    <text x="687" y="334" font-size="9" fill="#558B2F">URL и ключ LLM</text>
-    <rect x="788" y="300" width="172" height="44" rx="8" fill="#DCEDC8" stroke="#7CB342"/>
-    <text x="874" y="318" font-size="11" font-weight="bold" fill="#33691E">useComparison</text>
-    <text x="874" y="334" font-size="9" fill="#558B2F">composable отправки</text>
+    <rect x="40" y="300" width="172" height="44" fill="#e3e3db" stroke="#0b0b0a" stroke-width="1.5"/>
+    <text x="126" y="318" font-size="11" font-weight="700" fill="#0b0b0a">стор каталога</text>
+    <text x="126" y="334" font-size="9" fill="#6f6f68">товары · предложения · фильтры</text>
+    <rect x="227" y="300" width="172" height="44" fill="#e3e3db" stroke="#0b0b0a" stroke-width="1.5"/>
+    <text x="313" y="318" font-size="11" font-weight="700" fill="#0b0b0a">стор сравнения</text>
+    <text x="313" y="334" font-size="9" fill="#6f6f68">тексты · результат LLM</text>
+    <rect x="414" y="300" width="172" height="44" fill="#e3e3db" stroke="#0b0b0a" stroke-width="1.5"/>
+    <text x="500" y="318" font-size="11" font-weight="700" fill="#0b0b0a">стор сравнения цен</text>
+    <text x="500" y="334" font-size="9" fill="#6f6f68">выбор деталей · сводка</text>
+    <rect x="601" y="300" width="172" height="44" fill="#e3e3db" stroke="#0b0b0a" stroke-width="1.5"/>
+    <text x="687" y="318" font-size="11" font-weight="700" fill="#0b0b0a">стор настроек</text>
+    <text x="687" y="334" font-size="9" fill="#6f6f68">URL и ключ LLM</text>
+    <rect x="788" y="300" width="172" height="44" fill="#e3e3db" stroke="#0b0b0a" stroke-width="1.5"/>
+    <text x="874" y="318" font-size="11" font-weight="700" fill="#0b0b0a">useComparison</text>
+    <text x="874" y="334" font-size="9" fill="#6f6f68">composable отправки</text>
   </g>
 
   <!-- Band 2 -> 3 -->
-  <line x1="126" y1="346" x2="145" y2="416" stroke="#558B2F" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-  <line x1="313" y1="346" x2="820" y2="416" stroke="#558B2F" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-  <line x1="500" y1="346" x2="835" y2="416" stroke="#558B2F" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-  <line x1="687" y1="346" x2="722" y2="562" stroke="#558B2F" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+  <line x1="126" y1="346" x2="145" y2="416" stroke="#0b0b0a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="313" y1="346" x2="820" y2="416" stroke="#0b0b0a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="500" y1="346" x2="835" y2="416" stroke="#0b0b0a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="687" y1="346" x2="722" y2="562" stroke="#0b0b0a" stroke-width="1.5" marker-end="url(#arrow)"/>
 
   <!-- Band 3: services -->
-  <rect x="30" y="390" width="940" height="100" rx="14" fill="#F1F8E9" stroke="#C5E1A5"/>
-  <text x="48" y="410" font-size="12" font-weight="bold" fill="#558B2F" letter-spacing="1.5">СЕРВИСЫ</text>
+  <rect x="30" y="390" width="940" height="100" fill="none" stroke="#0b0b0a" stroke-width="1.5"/>
+  <text x="48" y="410" font-size="11" font-weight="700" letter-spacing="2" fill="#0b0b0a">03 · СЕРВИСЫ</text>
   <g text-anchor="middle">
-    <rect x="40" y="420" width="215" height="50" rx="8" fill="#FFFFFF" stroke="#558B2F" stroke-width="1.5"/>
-    <text x="147" y="440" font-size="11.5" font-weight="bold" fill="#33691E">catalog-db</text>
-    <text x="147" y="457" font-size="9" fill="#78909C">products · offers · rpc</text>
-    <rect x="275" y="420" width="215" height="50" rx="8" fill="#FFFFFF" stroke="#558B2F" stroke-width="1.5"/>
-    <text x="382" y="440" font-size="11.5" font-weight="bold" fill="#33691E">submit-product</text>
-    <text x="382" y="457" font-size="9" fill="#78909C">поиск детали · сохранение</text>
-    <rect x="510" y="420" width="180" height="50" rx="8" fill="#FFFFFF" stroke="#558B2F" stroke-width="1.5"/>
-    <text x="600" y="440" font-size="11.5" font-weight="bold" fill="#33691E">supabase</text>
-    <text x="600" y="457" font-size="9" fill="#78909C">ленивый createClient</text>
-    <rect x="720" y="420" width="240" height="50" rx="8" fill="#FFFFFF" stroke="#558B2F" stroke-width="1.5"/>
-    <text x="840" y="440" font-size="11.5" font-weight="bold" fill="#33691E">llm-api</text>
-    <text x="840" y="457" font-size="9" fill="#78909C">chat/completions · разбор JSON</text>
+    <rect x="40" y="420" width="215" height="50" fill="#ffffff" stroke="#0b0b0a" stroke-width="1.5"/>
+    <text x="147" y="440" font-size="11.5" font-weight="700" fill="#0b0b0a">catalog-db</text>
+    <text x="147" y="457" font-size="9" fill="#6f6f68">products · offers · rpc</text>
+    <rect x="275" y="420" width="215" height="50" fill="#ffffff" stroke="#0b0b0a" stroke-width="1.5"/>
+    <text x="382" y="440" font-size="11.5" font-weight="700" fill="#0b0b0a">submit-product</text>
+    <text x="382" y="457" font-size="9" fill="#6f6f68">поиск детали · сохранение</text>
+    <rect x="510" y="420" width="180" height="50" fill="#ffffff" stroke="#0b0b0a" stroke-width="1.5"/>
+    <text x="600" y="440" font-size="11.5" font-weight="700" fill="#0b0b0a">supabase</text>
+    <text x="600" y="457" font-size="9" fill="#6f6f68">ленивый createClient</text>
+    <rect x="720" y="420" width="240" height="50" fill="#ffffff" stroke="#0b0b0a" stroke-width="1.5"/>
+    <text x="840" y="440" font-size="11.5" font-weight="700" fill="#0b0b0a">llm-api</text>
+    <text x="840" y="457" font-size="9" fill="#6f6f68">chat/completions · разбор JSON</text>
   </g>
-  <line x1="273" y1="445" x2="259" y2="445" stroke="#558B2F" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+  <line x1="273" y1="445" x2="259" y2="445" stroke="#0b0b0a" stroke-width="1.5" marker-end="url(#arrow)"/>
 
   <!-- Band 3 -> 4 -->
-  <line x1="147" y1="472" x2="176" y2="562" stroke="#558B2F" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-  <line x1="838" y1="472" x2="505" y2="562" stroke="#558B2F" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+  <line x1="147" y1="472" x2="176" y2="562" stroke="#0b0b0a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="838" y1="472" x2="505" y2="562" stroke="#0b0b0a" stroke-width="1.5" marker-end="url(#arrow)"/>
 
-  <!-- Band 4: external -->
-  <rect x="30" y="530" width="940" height="130" rx="14" fill="#F1F8E9" stroke="#C5E1A5"/>
-  <text x="48" y="550" font-size="12" font-weight="bold" fill="#558B2F" letter-spacing="1.5">ВНЕШНИЕ СЕРВИСЫ И ХРАНЕНИЕ</text>
+  <!-- Band 4: external + storage -->
+  <rect x="30" y="530" width="940" height="130" fill="none" stroke="#0b0b0a" stroke-width="1.5"/>
+  <text x="48" y="550" font-size="11" font-weight="700" letter-spacing="2" fill="#0b0b0a">04 · ВНЕШНИЕ СЕРВИСЫ И ХРАНЕНИЕ</text>
   <g text-anchor="middle">
-    <rect x="40" y="566" width="280" height="70" rx="8" fill="#558B2F"/>
-    <text x="180" y="590" font-size="13.5" font-weight="bold" fill="#FFFFFF">Supabase</text>
-    <text x="180" y="608" font-size="9.5" fill="#DCEDC8">PostgreSQL · RLS</text>
-    <text x="180" y="624" font-size="9" fill="#C5E1A5">rpc create_product_with_offer</text>
-    <rect x="350" y="566" width="280" height="70" rx="8" fill="#558B2F"/>
-    <text x="490" y="590" font-size="13.5" font-weight="bold" fill="#FFFFFF">LLM API</text>
-    <text x="490" y="608" font-size="9.5" fill="#DCEDC8">OpenAI-совместимый</text>
-    <text x="490" y="624" font-size="9" fill="#C5E1A5">POST /chat/completions</text>
-    <rect x="660" y="566" width="130" height="70" rx="8" fill="#ECEFF1" stroke="#90A4AE"/>
-    <text x="725" y="596" font-size="11" font-weight="bold" fill="#37474F">localStorage</text>
-    <text x="725" y="614" font-size="9" fill="#78909C">настройки LLM</text>
-    <rect x="820" y="566" width="130" height="70" rx="8" fill="#ECEFF1" stroke="#90A4AE"/>
-    <text x="885" y="596" font-size="11" font-weight="bold" fill="#37474F">.env</text>
-    <text x="885" y="614" font-size="9" fill="#78909C">VITE_* параметры</text>
+    <rect x="40" y="566" width="280" height="70" fill="#0b0b0a"/>
+    <text x="180" y="590" font-size="13.5" font-weight="700" fill="#fafaf7">Supabase</text>
+    <text x="180" y="608" font-size="9.5" fill="#c9c9c2">PostgreSQL · RLS</text>
+    <text x="180" y="624" font-size="9" fill="#9b9b93">rpc create_product_with_offer</text>
+    <rect x="350" y="566" width="280" height="70" fill="#0b0b0a"/>
+    <text x="490" y="590" font-size="13.5" font-weight="700" fill="#fafaf7">LLM API</text>
+    <text x="490" y="608" font-size="9.5" fill="#c9c9c2">OpenAI-совместимый</text>
+    <text x="490" y="624" font-size="9" fill="#9b9b93">POST /chat/completions</text>
+    <rect x="660" y="566" width="130" height="70" fill="#e3e3db" stroke="#0b0b0a" stroke-width="1.5"/>
+    <text x="725" y="596" font-size="11" font-weight="700" fill="#0b0b0a">localStorage</text>
+    <text x="725" y="614" font-size="9" fill="#6f6f68">история сравнений</text>
+    <rect x="820" y="566" width="130" height="70" fill="#e3e3db" stroke="#0b0b0a" stroke-width="1.5"/>
+    <text x="885" y="596" font-size="11" font-weight="700" fill="#0b0b0a">.env</text>
+    <text x="885" y="614" font-size="8" fill="#6f6f68">VITE_SUPABASE_* · VITE_LLM_*</text>
   </g>
-  <line x1="883" y1="562" x2="862" y2="476" stroke="#90A4AE" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrowhead-gray)"/>
 
-  <text x="500" y="684" text-anchor="middle" font-size="11" fill="#78909C">Поток данных: страницы → Pinia-сторы → сервисы → Supabase / LLM API. Настройки LLM из localStorage имеют приоритет над .env.</text>
+  <!-- .env -> llm-api -->
+  <line x1="883" y1="562" x2="862" y2="476" stroke="#6f6f68" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow-gray)"/>
+
+  <text x="500" y="684" text-anchor="middle" font-size="10.5" fill="#6f6f68">Поток: страница → стор → сервис → внешний сервис · .env отдаёт ключи llm-api и supabase</text>
 </svg>

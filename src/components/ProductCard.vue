@@ -64,16 +64,16 @@ const comparison = useProductComparisonStore()
   display: flex;
   flex-direction: column;
   min-width: 0;
-  background: white;
+  background: var(--white);
   padding: 12px;
-  border: 1px solid var(--border);
-  border-radius: 14px;
+  border: 2px solid var(--ink);
+  border-radius: 0;
 }
 
 .product-image {
   height: 105px;
   background: var(--background);
-  border-radius: 10px;
+  border-radius: 0;
   display: flex;
   align-items: center;
   justify-content: center;

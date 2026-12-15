@@ -82,11 +82,25 @@ const comparison = useProductComparisonStore()
   min-height: 64px;
   padding: 8px 0;
   padding-bottom: max(8px, env(safe-area-inset-bottom));
-  background: white;
-  border-top: 1px solid var(--border);
+  background: var(--ink);
   display: flex;
   justify-content: space-around;
   z-index: 100;
+}
+
+/* Сигнальная полоса по верхнему краю навигации */
+.bottom-navigation::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--white) 0 6px,
+    var(--ink) 6px 12px
+  );
 }
 
 .bottom-navigation a {
@@ -95,15 +109,17 @@ const comparison = useProductComparisonStore()
   align-items: center;
   justify-content: center;
   gap: 4px;
-  color: var(--muted);
+  color: #9b9b93;
   text-decoration: none;
   font-size: 12px;
   flex: 1;
 }
 
 .bottom-navigation a.active {
-  color: var(--primary-dark);
-  font-weight: 600;
+  color: var(--white);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
 }
 
 svg {
@@ -124,11 +140,39 @@ svg {
   position: absolute;
   right: -10px;
   top: -5px;
-  background: var(--primary-dark);
-  color: white;
-  border-radius: 20px;
+  background: var(--white);
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  border-radius: 0;
   min-width: 17px;
   padding: 1px 4px;
   font-size: 10px;
+  font-weight: 700;
+}
+
+/* Десктоп: панель становится верхней шапкой */
+@media (min-width: 900px) {
+  .bottom-navigation {
+    top: 0;
+    bottom: auto;
+    left: 0;
+    transform: none;
+    max-width: none;
+    padding: 12px 24px;
+    justify-content: flex-start;
+    gap: 4px;
+  }
+
+  .bottom-navigation a {
+    flex: 0 0 auto;
+    flex-direction: row;
+    gap: 8px;
+    padding: 8px 16px;
+    font-size: 13px;
+  }
+
+  .bottom-navigation a:hover {
+    color: var(--white);
+  }
 }
 </style>

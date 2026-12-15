@@ -2,8 +2,8 @@
   "name": "TextCompare",
   "short_name": "Compare",
   "description": "Compare two texts using LLM API",
-  "theme_color": "#0d6efd",
-  "background_color": "#ffffff",
+  "theme_color": "#0b0b0a",
+  "background_color": "#f1f1ec",
   "display": "standalone",
   "start_url": "/",
   "icons": [

@@ -277,7 +277,8 @@ async function clarify(text: string) {
   gap: 12px;
   padding: 16px;
   background: var(--light-green);
-  border-radius: 14px;
+  border: 2px solid var(--ink);
+  border-radius: 0;
   margin-bottom: 20px;
 }
 
@@ -329,7 +330,8 @@ textarea {
 
 .image-preview {
   background: var(--background);
-  border-radius: 10px;
+  border: 2px solid var(--ink);
+  border-radius: 0;
   height: 130px;
   margin-bottom: 16px;
 }

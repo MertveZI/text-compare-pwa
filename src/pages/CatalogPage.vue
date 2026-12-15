@@ -343,10 +343,10 @@ function applySort() {
   display: flex;
   align-items: center;
   gap: 10px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
+  border: 2px solid var(--ink);
+  border-radius: 0;
   padding: 12px;
-  background: white;
+  background: var(--white);
 }
 
 .search-box svg {
@@ -375,7 +375,8 @@ function applySort() {
 .hero {
   padding: 20px;
   background: var(--light-green);
-  border-radius: 16px;
+  border: 2px solid var(--ink);
+  border-radius: 0;
   margin-bottom: 24px;
 }
 
@@ -413,9 +414,9 @@ function applySort() {
   place-items: center;
   width: 37px;
   height: 37px;
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 10px;
+  background: var(--white);
+  border: 2px solid var(--ink);
+  border-radius: 0;
   color: var(--primary-dark);
 }
 
@@ -434,6 +435,12 @@ function applySort() {
   gap: 12px;
 }
 
+@media (min-width: 900px) {
+  .product-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
 .overlay {
   position: fixed;
   inset: 0;
@@ -450,9 +457,9 @@ function applySort() {
   max-width: 358px;
   max-height: 90dvh;
   overflow-y: auto;
-  background: white;
+  background: var(--white);
   padding: 20px;
-  border-radius: 16px;
+  border-radius: 0;
 }
 
 .dialog-header {

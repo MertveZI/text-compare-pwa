@@ -148,8 +148,8 @@ function viewProduct() {
 
 .result-dialog {
   position: relative;
-  background: white;
-  border-radius: 20px;
+  background: var(--white);
+  border-radius: 0;
   padding: 28px 20px 20px;
   width: 100%;
   max-width: 358px;
@@ -174,9 +174,9 @@ function viewProduct() {
   width: 72px;
   height: 72px;
   margin: 10px auto 18px;
-  background: var(--light-green);
-  color: var(--primary-dark);
-  border-radius: 50%;
+  background: var(--ink);
+  color: var(--white);
+  border-radius: 0;
   font-size: 36px;
 }
 
@@ -192,8 +192,8 @@ h2 {
 
 .result-info {
   background: var(--background);
-  border: 1px solid var(--border);
-  border-radius: 12px;
+  border: 2px solid var(--ink);
+  border-radius: 0;
   padding: 14px;
   display: flex;
   flex-direction: column;
@@ -205,7 +205,7 @@ h2 {
   padding: 12px;
   margin: 12px 0;
   background: var(--light-green);
-  border-radius: 10px;
+  border-radius: 0;
   font-size: 14px;
   text-align: left;
 }

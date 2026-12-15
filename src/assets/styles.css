@@ -1,14 +1,21 @@
+/* Монохромный бруталистский стиль по референсам из references/:
+   чёрно-белый контраст, жёсткие границы, шевроны и полосы,uppercase-лейблы. */
 
 :root {
-  --primary: #8BC34A;
-  --primary-dark: #689F38;
-  --text: #253524;
-  --secondary: #526746;
-  --muted: #788572;
-  --background: #F6F8F2;
-  --light-green: #E8F3D8;
-  --border: #DDE5D5;
-  --white: #FFFFFF;
+  --ink: #0b0b0a;
+  --paper: #f1f1ec;
+  --white: #fafaf7;
+  --chip: #e3e3db;
+  --muted: #6f6f68;
+
+  /* Алиасы, которые используют scoped-стили компонентов */
+  --primary: var(--ink);
+  --primary-dark: var(--ink);
+  --text: #12120f;
+  --secondary: #45453e;
+  --background: var(--paper);
+  --light-green: var(--chip);
+  --border: var(--ink);
 }
 
 * {
@@ -18,16 +25,24 @@
 body {
   margin: 0;
   color: var(--text);
-  background: var(--background);
-  font-family: Arial, sans-serif;
+  background: var(--paper);
+  font-family: Arial, "Helvetica Neue", sans-serif;
 }
 
-button, input, select, textarea {
+button,
+input,
+select,
+textarea {
   font: inherit;
 }
 
 button {
   cursor: pointer;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--white);
 }
 
 .mobile-page {
@@ -37,46 +52,70 @@ button {
   padding: 20px 16px 90px;
 }
 
+/* Панель — белая плита с жёсткой рамкой и серой тенью-смещением */
 .panel {
   background: var(--white);
-  border: 1px solid var(--border);
-  border-radius: 16px;
+  border: 2px solid var(--ink);
+  border-radius: 0;
   padding: 16px;
+  box-shadow: 6px 6px 0 0 var(--chip);
 }
 
+/* Основные кнопки — чёрные, uppercase */
 .green-button {
-  border: none;
-  background: var(--primary);
-  color: var(--text);
-  border-radius: 10px;
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  background: var(--ink);
+  color: var(--white);
   padding: 11px 14px;
-  font-weight: 600;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transition: transform 0.05s ease;
+}
+
+.green-button:active {
+  transform: translate(2px, 2px);
+}
+
+.green-button:disabled {
+  opacity: 0.4;
 }
 
 .outline-button {
-  border: 1px solid var(--primary-dark);
+  border: 2px solid var(--ink);
+  border-radius: 0;
   background: transparent;
-  color: var(--primary-dark);
-  border-radius: 10px;
+  color: var(--ink);
   padding: 10px 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transition: transform 0.05s ease;
+}
+
+.outline-button:active {
+  transform: translate(2px, 2px);
 }
 
 .field {
   width: 100%;
-  border: 1px solid var(--border);
-  border-radius: 10px;
+  border: 2px solid var(--ink);
+  border-radius: 0;
   background: var(--white);
   padding: 12px;
   color: var(--text);
 }
 
 .field:focus {
-  outline: 2px solid var(--primary);
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
 }
 
 .price {
   font-size: 20px;
-  font-weight: 700;
+  font-weight: 800;
+  letter-spacing: 0.02em;
 }
 
 .muted {
@@ -84,12 +123,161 @@ button {
   font-size: 14px;
 }
 
+/* Заголовок страницы — технический ярлык: штрихи-«полосы» и чёрная линейка */
 .page-heading {
-  font-size: 23px;
-  font-weight: 700;
+  font-size: 20px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
   margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.page-heading::before {
+  content: "";
+  display: inline-block;
+  width: 26px;
+  height: 12px;
+  margin-right: 10px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--ink) 0 4px,
+    transparent 4px 8px
+  );
 }
 
 .full-width {
   width: 100%;
+}
+
+/* ---- Оверрайды Bootstrap: те же формы, но монохром ---- */
+
+.btn {
+  border-radius: 0;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.btn-primary {
+  background-color: var(--ink);
+  border-color: var(--ink);
+  color: var(--white);
+}
+
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active {
+  background-color: #000;
+  border-color: #000;
+  color: var(--white);
+}
+
+.card {
+  border: 2px solid var(--ink);
+  border-radius: 0;
+}
+
+.card-header {
+  background: var(--ink);
+  color: var(--white);
+  border-bottom: 0;
+  border-radius: 0;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.progress {
+  border-radius: 0;
+  background: var(--chip);
+  border: 1px solid var(--ink);
+}
+
+/* Шкала совпадения в монохроме: высоко — чёрный, средне — серый, низко — светло-серый */
+.bg-success {
+  background-color: var(--ink) !important;
+}
+
+.bg-warning {
+  background-color: #8a8a82 !important;
+}
+
+.bg-danger {
+  background-color: #c7c7be !important;
+}
+
+.bg-primary {
+  background-color: var(--ink) !important;
+}
+
+.badge {
+  border-radius: 0;
+  background: var(--ink);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.alert {
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  background: var(--white);
+  color: var(--text);
+}
+
+.alert-danger {
+  border-color: var(--ink);
+  background: var(--white);
+  color: var(--text);
+}
+
+.form-control {
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  background: var(--white);
+  color: var(--text);
+}
+
+.form-control:focus {
+  border-color: var(--ink);
+  box-shadow: 3px 3px 0 0 var(--chip);
+}
+
+.form-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--secondary);
+}
+
+.form-text {
+  color: var(--muted);
+}
+
+.text-muted {
+  color: var(--muted) !important;
+}
+
+.text-danger {
+  color: var(--ink) !important;
+  font-weight: 700;
+}
+
+.spinner-border {
+  color: var(--ink);
+}
+
+.table {
+  --bs-table-border-color: var(--ink);
+  color: var(--text);
+}
+
+/* ---- Десктоп: широкий контейнер, навигация уходит наверх ---- */
+@media (min-width: 900px) {
+  .mobile-page {
+    max-width: 1080px;
+    padding: 96px 24px 48px;
+  }
 }
