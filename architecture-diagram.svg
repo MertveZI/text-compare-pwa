@@ -23,20 +23,23 @@
 
   <text x="46" y="116" font-size="9" letter-spacing="1.5" fill="#6f6f68">СТРАНИЦЫ</text>
   <g text-anchor="middle">
-    <rect x="46" y="122" width="122" height="38" fill="#ffffff" stroke="#0b0b0a" stroke-width="1.5"/>
-    <text x="107" y="145" font-size="10" font-weight="600" fill="#0b0b0a">КАТАЛОГ</text>
-    <rect x="177" y="122" width="122" height="38" fill="#ffffff" stroke="#0b0b0a" stroke-width="1.5"/>
-    <text x="238" y="145" font-size="10" font-weight="600" fill="#0b0b0a">ТОВАР</text>
-    <rect x="308" y="122" width="122" height="38" fill="#ffffff" stroke="#0b0b0a" stroke-width="1.5"/>
-    <text x="369" y="145" font-size="10" font-weight="600" fill="#0b0b0a">СРАВНЕНИЕ</text>
-    <rect x="439" y="122" width="122" height="38" fill="#ffffff" stroke="#0b0b0a" stroke-width="1.5"/>
-    <text x="500" y="145" font-size="10" font-weight="600" fill="#0b0b0a">СРАВНЕНИЕ ЦЕН</text>
-    <rect x="570" y="122" width="122" height="38" fill="#ffffff" stroke="#0b0b0a" stroke-width="1.5"/>
-    <text x="631" y="145" font-size="10" font-weight="600" fill="#0b0b0a">ПОСТАВЩИКИ</text>
-    <rect x="701" y="122" width="122" height="38" fill="#ffffff" stroke="#0b0b0a" stroke-width="1.5"/>
-    <text x="762" y="145" font-size="10" font-weight="600" fill="#0b0b0a">ДОБАВИТЬ ТОВАР</text>
-    <rect x="832" y="122" width="122" height="38" fill="#ffffff" stroke="#0b0b0a" stroke-width="1.5"/>
-    <text x="893" y="145" font-size="10" font-weight="600" fill="#0b0b0a">НАСТРОЙКИ</text>
+    <rect x="46" y="122" width="103" height="38" fill="#ffffff" stroke="#0b0b0a" stroke-width="1.5"/>
+    <text x="97.5" y="145" font-size="10" font-weight="600" fill="#0b0b0a">КАТАЛОГ</text>
+    <rect x="161" y="122" width="103" height="38" fill="#ffffff" stroke="#0b0b0a" stroke-width="1.5"/>
+    <text x="212.5" y="145" font-size="10" font-weight="600" fill="#0b0b0a">ТОВАР</text>
+    <rect x="276" y="122" width="103" height="38" fill="#ffffff" stroke="#0b0b0a" stroke-width="1.5"/>
+    <text x="327.5" y="145" font-size="10" font-weight="600" fill="#0b0b0a">СРАВНЕНИЕ</text>
+    <rect x="391" y="122" width="103" height="38" fill="#ffffff" stroke="#0b0b0a" stroke-width="1.5"/>
+    <text x="442.5" y="145" font-size="10" font-weight="600" fill="#0b0b0a">СРАВНЕНИЕ ЦЕН</text>
+    <rect x="506" y="122" width="103" height="38" fill="#ffffff" stroke="#0b0b0a" stroke-width="1.5"/>
+    <text x="557.5" y="145" font-size="10" font-weight="600" fill="#0b0b0a">ПОСТАВЩИКИ</text>
+    <rect x="621" y="122" width="103" height="38" fill="#ffffff" stroke="#0b0b0a" stroke-width="1.5"/>
+    <text x="672.5" y="145" font-size="10" font-weight="600" fill="#0b0b0a">ДОБАВИТЬ ТОВАР</text>
+    <rect x="736" y="122" width="103" height="38" fill="#ffffff" stroke="#0b0b0a" stroke-width="1.5"/>
+    <text x="787.5" y="139" font-size="9" font-weight="600" fill="#0b0b0a">ДОБАВИТЬ</text>
+    <text x="787.5" y="151" font-size="9" font-weight="600" fill="#0b0b0a">ПО ССЫЛКАМ</text>
+    <rect x="851" y="122" width="103" height="38" fill="#ffffff" stroke="#0b0b0a" stroke-width="1.5"/>
+    <text x="902.5" y="145" font-size="10" font-weight="600" fill="#0b0b0a">НАСТРОЙКИ</text>
   </g>
 
   <text x="46" y="180" font-size="9" letter-spacing="1.5" fill="#6f6f68">КОМПОНЕНТЫ</text>
@@ -59,6 +62,10 @@
   <line x1="200" y1="252" x2="200" y2="266" stroke="#0b0b0a" stroke-width="1.5" marker-end="url(#arrow)"/>
   <line x1="500" y1="252" x2="500" y2="266" stroke="#0b0b0a" stroke-width="1.5" marker-end="url(#arrow)"/>
   <line x1="800" y1="252" x2="800" y2="266" stroke="#0b0b0a" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- AddByLinksPage -> llm-api / submit-product -->
+  <polyline points="787.5,160 787.5,170 806,170 806,246 780.5,246 780.5,378 840,378 840,416" fill="none" stroke="#0b0b0a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <polyline points="770,160 770,174 653,174 653,246 593.5,246 593.5,382 382,382 382,416" fill="none" stroke="#0b0b0a" stroke-width="1.5" marker-end="url(#arrow)"/>
 
   <!-- Band 2: state -->
   <rect x="30" y="270" width="940" height="100" fill="none" stroke="#0b0b0a" stroke-width="1.5"/>
@@ -96,13 +103,13 @@
     <text x="147" y="457" font-size="9" fill="#6f6f68">products · offers · rpc</text>
     <rect x="275" y="420" width="215" height="50" fill="#ffffff" stroke="#0b0b0a" stroke-width="1.5"/>
     <text x="382" y="440" font-size="11.5" font-weight="700" fill="#0b0b0a">submit-product</text>
-    <text x="382" y="457" font-size="9" fill="#6f6f68">поиск детали · сохранение</text>
+    <text x="382" y="457" font-size="9" fill="#6f6f68">поиск детали · сохранение анализа</text>
     <rect x="510" y="420" width="180" height="50" fill="#ffffff" stroke="#0b0b0a" stroke-width="1.5"/>
     <text x="600" y="440" font-size="11.5" font-weight="700" fill="#0b0b0a">supabase</text>
     <text x="600" y="457" font-size="9" fill="#6f6f68">ленивый createClient</text>
     <rect x="720" y="420" width="240" height="50" fill="#ffffff" stroke="#0b0b0a" stroke-width="1.5"/>
     <text x="840" y="440" font-size="11.5" font-weight="700" fill="#0b0b0a">llm-api</text>
-    <text x="840" y="457" font-size="9" fill="#6f6f68">chat/completions · разбор JSON</text>
+    <text x="840" y="457" font-size="9" fill="#6f6f68">chat/completions · анализ ссылок</text>
   </g>
   <line x1="273" y1="445" x2="259" y2="445" stroke="#0b0b0a" stroke-width="1.5" marker-end="url(#arrow)"/>
 
@@ -134,5 +141,5 @@
   <!-- .env -> llm-api -->
   <line x1="883" y1="566" x2="862" y2="472" stroke="#6f6f68" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow-gray)"/>
 
-  <text x="500" y="684" text-anchor="middle" font-size="10.5" fill="#6f6f68">Поток: страница → стор → сервис → внешний сервис · .env отдаёт ключи llm-api и supabase</text>
+  <text x="500" y="684" text-anchor="middle" font-size="10.5" fill="#6f6f68">Поток: страница → стор → сервис → внешний сервис · добавление по ссылкам: страница → llm-api → submit-product · .env отдаёт ключи llm-api и supabase</text>
 </svg>
