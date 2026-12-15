@@ -7,6 +7,7 @@ import ProductComparePage from '../pages/ProductComparePage.vue'
 import SuppliersPage from '../pages/SuppliersPage.vue'
 import ComparePage from '../pages/ComparePage.vue'
 import AddProductPage from '../pages/AddProductPage.vue'
+import AddByLinksPage from '../pages/AddByLinksPage.vue'
 import SettingsPage from '../pages/SettingsPage.vue'
 
 const router = createRouter({
@@ -37,6 +38,11 @@ const router = createRouter({
       path: '/suppliers/add',
       name: 'add-product',
       component: AddProductPage
+    },
+    {
+      path: '/add-by-links',
+      name: 'add-by-links',
+      component: AddByLinksPage
     },
     {
       path: '/text-compare',
