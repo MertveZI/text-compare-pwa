@@ -83,7 +83,7 @@
 
   <!-- Band 2 -> 3 -->
   <line x1="126" y1="346" x2="200" y2="416" stroke="#0b0b0a" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <line x1="313" y1="346" x2="600" y2="416" stroke="#0b0b0a" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <polyline points="313,344 313,378 600,378 600,416" fill="none" stroke="#0b0b0a" stroke-width="1.5" marker-end="url(#arrow)"/>
   <polyline points="500,344 500,354 840,354 840,416" fill="none" stroke="#0b0b0a" stroke-width="1.5" marker-end="url(#arrow)"/>
   <line x1="700" y1="344" x2="700" y2="562" stroke="#0b0b0a" stroke-width="1.5" marker-end="url(#arrow)"/>
 
