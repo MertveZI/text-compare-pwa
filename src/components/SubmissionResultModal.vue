@@ -144,18 +144,40 @@ function viewProduct() {
   display: grid;
   place-items: center;
   padding: 16px;
+  animation: overlay-in 0.2s ease both;
+}
+
+@keyframes overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 .result-dialog {
   position: relative;
   background: var(--white);
-  border-radius: 0;
+  border-radius: 12px;
   padding: 28px 20px 20px;
   width: 100%;
   max-width: 358px;
   max-height: 90dvh;
   overflow-y: auto;
   text-align: center;
+  animation: dialog-in 0.25s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .close-button {
@@ -176,8 +198,20 @@ function viewProduct() {
   margin: 10px auto 18px;
   background: var(--ink);
   color: var(--white);
-  border-radius: 0;
+  border-radius: 12px;
   font-size: 36px;
+  animation: icon-pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s both;
+}
+
+@keyframes icon-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 h2 {
@@ -192,8 +226,8 @@ h2 {
 
 .result-info {
   background: var(--background);
-  border: 2px solid var(--ink);
-  border-radius: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
   padding: 14px;
   display: flex;
   flex-direction: column;
@@ -205,7 +239,7 @@ h2 {
   padding: 12px;
   margin: 12px 0;
   background: var(--light-green);
-  border-radius: 0;
+  border-radius: 12px;
   font-size: 14px;
   text-align: left;
 }

@@ -256,8 +256,8 @@ function order(offer: Offer) {
 
 .product-photo {
   height: 200px;
-  border: 2px solid var(--ink);
-  border-radius: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
   background: var(--background);
   display: flex;
   align-items: center;

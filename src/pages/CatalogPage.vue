@@ -343,8 +343,8 @@ function applySort() {
   display: flex;
   align-items: center;
   gap: 10px;
-  border: 2px solid var(--ink);
-  border-radius: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
   padding: 12px;
   background: var(--white);
 }
@@ -375,8 +375,8 @@ function applySort() {
 .hero {
   padding: 20px;
   background: var(--light-green);
-  border: 2px solid var(--ink);
-  border-radius: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
   margin-bottom: 24px;
 }
 
@@ -415,8 +415,8 @@ function applySort() {
   width: 37px;
   height: 37px;
   background: var(--white);
-  border: 2px solid var(--ink);
-  border-radius: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
   color: var(--primary-dark);
 }
 
@@ -459,7 +459,7 @@ function applySort() {
   overflow-y: auto;
   background: var(--white);
   padding: 20px;
-  border-radius: 0;
+  border-radius: 12px;
 }
 
 .dialog-header {

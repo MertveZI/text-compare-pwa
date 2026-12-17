@@ -25,7 +25,7 @@
 
 - Vue 3 (Composition API) + TypeScript
 - Pinia — состояние, Vue Router — навигация
-- Bootstrap 5 + собственный монохромный стиль
+- Bootstrap 5 + собственный зелёный стиль
 - Supabase — база каталога
 - Vite + vite-plugin-pwa — сборка и оффлайн-кэш
 

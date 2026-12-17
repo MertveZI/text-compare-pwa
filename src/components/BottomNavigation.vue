@@ -93,25 +93,11 @@ const comparison = useProductComparisonStore()
   min-height: 64px;
   padding: 8px 0;
   padding-bottom: max(8px, env(safe-area-inset-bottom));
-  background: var(--ink);
+  background: white;
+  border-top: 1px solid var(--border);
   display: flex;
   justify-content: space-around;
   z-index: 100;
-}
-
-/* Сигнальная полоса по верхнему краю навигации */
-.bottom-navigation::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 4px;
-  background: repeating-linear-gradient(
-    -45deg,
-    var(--white) 0 6px,
-    var(--ink) 6px 12px
-  );
 }
 
 .bottom-navigation a {
@@ -120,17 +106,16 @@ const comparison = useProductComparisonStore()
   align-items: center;
   justify-content: center;
   gap: 4px;
-  color: #9b9b93;
+  color: var(--muted);
   text-decoration: none;
   font-size: 12px;
   flex: 1;
+  transition: color 0.15s ease, background-color 0.15s ease;
 }
 
 .bottom-navigation a.active {
-  color: var(--white);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  color: var(--primary-dark);
+  font-weight: 600;
 }
 
 svg {
@@ -151,39 +136,58 @@ svg {
   position: absolute;
   right: -10px;
   top: -5px;
-  background: var(--white);
-  color: var(--ink);
-  border: 1px solid var(--ink);
-  border-radius: 0;
+  background: var(--primary-dark);
+  color: white;
+  border-radius: 20px;
   min-width: 17px;
   padding: 1px 4px;
   font-size: 10px;
   font-weight: 700;
 }
 
-/* Десктоп: панель становится верхней шапкой */
+/* Десктоп: панель становится аккуратной шапкой */
 @media (min-width: 900px) {
   .bottom-navigation {
     top: 0;
     bottom: auto;
     left: 0;
     transform: none;
+    width: 100%;
     max-width: none;
-    padding: 12px 24px;
+    margin: 0;
+    min-height: 0;
+    padding: 10px 24px;
+    border-top: none;
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 1px 8px rgba(37, 53, 36, 0.06);
     justify-content: flex-start;
-    gap: 4px;
+    align-items: center;
+    gap: 6px;
   }
 
   .bottom-navigation a {
     flex: 0 0 auto;
     flex-direction: row;
     gap: 8px;
-    padding: 8px 16px;
+    padding: 8px 14px;
+    border-radius: 10px;
     font-size: 13px;
+    font-weight: 500;
   }
 
   .bottom-navigation a:hover {
-    color: var(--white);
+    color: var(--primary-dark);
+    background: var(--light-green);
+  }
+
+  .bottom-navigation a.active {
+    background: var(--light-green);
+    color: var(--primary-dark);
+  }
+
+  .bottom-navigation svg {
+    width: 20px;
+    height: 20px;
   }
 }
 </style>

@@ -57,7 +57,7 @@ const steps = [
 .supplier-banner {
   background: var(--light-green);
   padding: 24px;
-  border-radius: 0;
+  border-radius: 12px;
 }
 
 .supplier-banner h2 {
@@ -102,7 +102,7 @@ const steps = [
   place-items: center;
   background: var(--ink);
   color: var(--white);
-  border-radius: 0;
+  border-radius: 12px;
   font-weight: 700;
 }
 

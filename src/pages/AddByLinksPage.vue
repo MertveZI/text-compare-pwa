@@ -249,8 +249,8 @@ function viewProduct(id: string) {
   gap: 12px;
   padding: 16px;
   background: var(--light-green);
-  border: 2px solid var(--ink);
-  border-radius: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
   margin-bottom: 20px;
 }
 
@@ -306,8 +306,8 @@ function viewProduct(id: string) {
 
 .image-preview {
   background: var(--background);
-  border: 2px solid var(--ink);
-  border-radius: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
   height: 130px;
   margin-bottom: 16px;
 }
@@ -345,7 +345,7 @@ function viewProduct(id: string) {
 }
 
 .characteristics-table td {
-  border: 1px solid var(--ink);
+  border: 1px solid var(--border);
   padding: 7px 9px;
 }
 
@@ -356,7 +356,7 @@ function viewProduct(id: string) {
 }
 
 .offer-row {
-  border: 1px solid var(--ink);
+  border: 1px solid var(--border);
   padding: 10px;
   margin-bottom: 10px;
 }

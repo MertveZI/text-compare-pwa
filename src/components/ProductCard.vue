@@ -66,14 +66,24 @@ const comparison = useProductComparisonStore()
   min-width: 0;
   background: var(--white);
   padding: 12px;
-  border: 2px solid var(--ink);
-  border-radius: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease,
+    border-color 0.15s ease;
+}
+
+@media (hover: hover) {
+  .product-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--primary);
+    box-shadow: 0 6px 16px rgba(104, 159, 56, 0.15);
+  }
 }
 
 .product-image {
   height: 105px;
   background: var(--background);
-  border-radius: 0;
+  border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;

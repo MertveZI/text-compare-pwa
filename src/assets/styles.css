@@ -1,21 +1,22 @@
-/* Монохромный бруталистский стиль по референсам из references/:
-   чёрно-белый контраст, жёсткие границы, шевроны и полосы,uppercase-лейблы. */
+/* Зелёное оформление (как в ветке frontend): светлая палитра,
+   скруглённые панели и кнопки, мягкие границы. */
 
 :root {
-  --ink: #0b0b0a;
-  --paper: #f1f1ec;
-  --white: #fafaf7;
-  --chip: #e3e3db;
-  --muted: #6f6f68;
+  --primary: #8BC34A;
+  --primary-dark: #689F38;
+  --text: #253524;
+  --secondary: #526746;
+  --muted: #788572;
+  --background: #F6F8F2;
+  --light-green: #E8F3D8;
+  --border: #DDE5D5;
+  --white: #FFFFFF;
 
-  /* Алиасы, которые используют scoped-стили компонентов */
-  --primary: var(--ink);
-  --primary-dark: var(--ink);
-  --text: #12120f;
-  --secondary: #45453e;
-  --background: var(--paper);
-  --light-green: var(--chip);
-  --border: var(--ink);
+  /* Алиасы для scoped-стилей компонентов, созданных под монохромную тему:
+     теперь указывают на зелёные эквиваленты */
+  --ink: var(--primary-dark);
+  --paper: var(--background);
+  --chip: var(--light-green);
 }
 
 * {
@@ -25,8 +26,8 @@
 body {
   margin: 0;
   color: var(--text);
-  background: var(--paper);
-  font-family: Arial, "Helvetica Neue", sans-serif;
+  background: var(--background);
+  font-family: Arial, sans-serif;
 }
 
 button,
@@ -40,8 +41,50 @@ button {
   cursor: pointer;
 }
 
+/* ---- Анимации: короткие и сдержанные, отключаются при reduced-motion ---- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Кнопки — плавный отклик на наведение и нажатие */
+.green-button,
+.outline-button,
+.btn {
+  transition: background-color 0.15s ease, border-color 0.15s ease,
+    color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+}
+
+.green-button:hover:not(:disabled) {
+  background: var(--primary-dark);
+  color: var(--white);
+}
+
+.green-button:active:not(:disabled),
+.outline-button:active {
+  transform: scale(0.97);
+}
+
+.outline-button:hover {
+  background: var(--light-green);
+}
+
+.green-button:focus-visible,
+.outline-button:focus-visible,
+.field:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--primary-dark);
+  outline-offset: 2px;
+}
+
 ::selection {
-  background: var(--ink);
+  background: var(--primary);
   color: var(--white);
 }
 
@@ -52,30 +95,32 @@ button {
   padding: 20px 16px 90px;
 }
 
-/* Панель — белая плита с жёсткой рамкой и серой тенью-смещением */
 .panel {
   background: var(--white);
-  border: 2px solid var(--ink);
-  border-radius: 0;
+  border: 1px solid var(--border);
+  border-radius: 16px;
   padding: 16px;
-  box-shadow: 6px 6px 0 0 var(--chip);
+  animation: fade-up 0.25s ease both;
 }
 
-/* Основные кнопки — чёрные, uppercase */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 .green-button {
-  border: 2px solid var(--ink);
-  border-radius: 0;
-  background: var(--ink);
-  color: var(--white);
+  border: none;
+  background: var(--primary);
+  color: var(--text);
+  border-radius: 10px;
   padding: 11px 14px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  transition: transform 0.05s ease;
-}
-
-.green-button:active {
-  transform: translate(2px, 2px);
+  font-weight: 600;
 }
 
 .green-button:disabled {
@@ -83,39 +128,29 @@ button {
 }
 
 .outline-button {
-  border: 2px solid var(--ink);
-  border-radius: 0;
+  border: 1px solid var(--primary-dark);
   background: transparent;
-  color: var(--ink);
+  color: var(--primary-dark);
+  border-radius: 10px;
   padding: 10px 14px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  transition: transform 0.05s ease;
-}
-
-.outline-button:active {
-  transform: translate(2px, 2px);
 }
 
 .field {
   width: 100%;
-  border: 2px solid var(--ink);
-  border-radius: 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
   background: var(--white);
   padding: 12px;
   color: var(--text);
 }
 
 .field:focus {
-  outline: 2px solid var(--ink);
-  outline-offset: 2px;
+  outline: 2px solid var(--primary);
 }
 
 .price {
   font-size: 20px;
-  font-weight: 800;
-  letter-spacing: 0.02em;
+  font-weight: 700;
 }
 
 .muted {
@@ -123,132 +158,93 @@ button {
   font-size: 14px;
 }
 
-/* Заголовок страницы — технический ярлык: штрихи-«полосы» и чёрная линейка */
 .page-heading {
-  font-size: 20px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  font-size: 23px;
+  font-weight: 700;
   margin-bottom: 20px;
-  padding-bottom: 10px;
-  border-bottom: 2px solid var(--ink);
-}
-
-.page-heading::before {
-  content: "";
-  display: inline-block;
-  width: 26px;
-  height: 12px;
-  margin-right: 10px;
-  background: repeating-linear-gradient(
-    -45deg,
-    var(--ink) 0 4px,
-    transparent 4px 8px
-  );
 }
 
 .full-width {
   width: 100%;
 }
 
-/* ---- Оверрайды Bootstrap: те же формы, но монохром ---- */
-
-.btn {
-  border-radius: 0;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
+/* ---- Оверрайды Bootstrap: зелёная палитра ---- */
 
 .btn-primary {
-  background-color: var(--ink);
-  border-color: var(--ink);
-  color: var(--white);
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: var(--text);
 }
 
 .btn-primary:hover,
 .btn-primary:focus,
 .btn-primary:active {
-  background-color: #000;
-  border-color: #000;
-  color: var(--white);
+  background-color: var(--primary-dark) !important;
+  border-color: var(--primary-dark) !important;
+  color: var(--white) !important;
 }
 
 .card {
-  border: 2px solid var(--ink);
-  border-radius: 0;
+  border: 1px solid var(--border);
+  border-radius: 16px;
 }
 
 .card-header {
-  background: var(--ink);
-  color: var(--white);
-  border-bottom: 0;
-  border-radius: 0;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  background: var(--light-green);
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
 }
 
 .progress {
-  border-radius: 0;
-  background: var(--chip);
-  border: 1px solid var(--ink);
+  background: var(--light-green);
 }
 
-/* Шкала совпадения в монохроме: высоко — чёрный, средне — серый, низко — светло-серый */
 .bg-success {
-  background-color: var(--ink) !important;
+  background-color: var(--primary) !important;
 }
 
 .bg-warning {
-  background-color: #8a8a82 !important;
+  background-color: #C5E1A5 !important;
 }
 
 .bg-danger {
-  background-color: #c7c7be !important;
+  background-color: #FFCDD2 !important;
 }
 
 .bg-primary {
-  background-color: var(--ink) !important;
+  background-color: var(--primary) !important;
 }
 
 .badge {
-  border-radius: 0;
-  background: var(--ink);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  background: var(--primary-dark);
 }
 
 .alert {
-  border: 2px solid var(--ink);
-  border-radius: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
   background: var(--white);
   color: var(--text);
 }
 
 .alert-danger {
-  border-color: var(--ink);
-  background: var(--white);
-  color: var(--text);
+  border-color: #EF9A9A;
+  background: #FDECEA;
+  color: #7F1D1D;
 }
 
 .form-control {
-  border: 2px solid var(--ink);
-  border-radius: 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
   background: var(--white);
   color: var(--text);
 }
 
 .form-control:focus {
-  border-color: var(--ink);
-  box-shadow: 3px 3px 0 0 var(--chip);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 0.2rem rgba(139, 195, 74, 0.25);
 }
 
 .form-label {
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
   color: var(--secondary);
 }
 
@@ -260,24 +256,19 @@ button {
   color: var(--muted) !important;
 }
 
-.text-danger {
-  color: var(--ink) !important;
-  font-weight: 700;
-}
-
 .spinner-border {
-  color: var(--ink);
+  color: var(--primary-dark);
 }
 
 .table {
-  --bs-table-border-color: var(--ink);
+  --bs-table-border-color: var(--border);
   color: var(--text);
 }
 
-/* ---- Десктоп: широкий контейнер, навигация уходит наверх ---- */
+/* ---- Десктоп: широкий контейнер, отступ под фиксированную шапку ---- */
 @media (min-width: 900px) {
   .mobile-page {
     max-width: 1080px;
-    padding: 96px 24px 48px;
+    padding: 88px 24px 48px;
   }
 }
